@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TaskFlow – Proposals</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+    <header>
+        <div class="header-container">
+            <div class="logo">TaskFlow</div>
+            <div class="user-info">
+                <span id="user-role">Role: <span id="role-display"></span></span>
+                <div class="user-avatar" id="user-avatar"></div>
+                <button class="btn btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="projects.html" class="nav-link">Projects</a>
+            <a href="tasks.html" class="nav-link">Tasks</a>
+            <a href="proposals.html" class="nav-link active">Proposals</a>
+            <a href="messages.html" class="nav-link">Messages</a>
+            <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <main class="main-content">
+            <div class="tab-container">
+                <h2>Proposals</h2>
+                <button class="btn btn-primary" onclick="openModal('proposalModal')">+ Propose New</button>
+            </div>
+            <div class="table-container">
+                <table id="proposals-table">
+                    <thead><tr><th>Type</th><th>Title</th><th>Proposed By</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </main>
+        <aside class="sidebar">
+            <div class="leaderboard">
+                <h3>Top Performers</h3>
+                <div id="sidebar-leaderboard"></div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<div id="proposalModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('proposalModal')">×</span>
+        <h3>Propose Project/Task</h3>
+        <form id="proposalForm">
+            <div class="form-group"><label>Type</label>
+                <select id="proposal-type" required><option value="project">Project</option><option value="task">Task</option></select>
+            </div>
+            <div class="form-group"><label>Title</label><input type="text" id="proposal-title" required /></div>
+            <div class="form-group"><label>Description</label><textarea id="proposal-desc" required></textarea></div>
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="button" class="btn" onclick="closeModal('proposalModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    if (!localStorage.getItem('currentUser')) window.location.href = 'index.html';
+    else initPage('proposals');
+</script>
+</body>
+</html>
